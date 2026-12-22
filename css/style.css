@@ -213,11 +213,6 @@ body.has-cad .cad.is-on { opacity: 1; }
   transition: background .6s;
 }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.hero::after {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(235, 231, 223, .94) 0%, rgba(235, 231, 223, .82) 28%, rgba(235, 231, 223, 0) 52%);
-}
-.hero__corner, .hero__content, .sunpanel, .hero__meta { z-index: 2; }
 .hero__canvas.is-dragging { cursor: grabbing; }
 .hero__corner { position: absolute; top: calc(var(--nav-h) + 12px); left: var(--pad); display: flex; gap: 22px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--mute); pointer-events: none; }
 .hero__corner span:first-child { color: var(--clay); }
@@ -609,7 +604,6 @@ body.is-ready .hero__title .line > span { transform: none; }
   .nav__links, .nav__cta, .sheets { display: none; }
   .nav__menu { display: block; }
   .hero { min-height: 680px; }
-  .hero::after { background: linear-gradient(0deg, rgba(235, 231, 223, .96) 0%, rgba(235, 231, 223, .88) 42%, rgba(235, 231, 223, 0) 62%); }
   .hero__content { bottom: 178px; right: var(--pad); max-width: none; }
   .hero__content .eyebrow { font-size: 10px; letter-spacing: .12em; margin-bottom: 14px; }
   .hero__title { font-size: clamp(40px, 11.5vw, 72px); margin-bottom: 20px; }
