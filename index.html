@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATA — Architecture &amp; Landscape</title>
+  <meta name="description" content="STRATA is a concept architecture and landscape studio. Rotate the models, study the sun, shape a tower in the Massing Lab.">
+  <meta name="theme-color" content="#ebe7df">
+  <link rel="preload" href="fonts/Poppins-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Cpath d='M7 24h18M7 19h18M7 14h18M7 9h18' stroke='%23ebe7df' stroke-width='2'/%3E%3Crect x='7' y='8' width='7' height='17' fill='%23c0532b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- loader -->
+<div class="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="0 0 120 120">
+    <path pathLength="1" d="M10 110 H110 V10 H10 Z"/>
+    <path pathLength="1" d="M10 85 H110 M10 60 H110 M10 35 H110"/>
+    <path pathLength="1" class="accent" d="M10 110 L110 10"/>
+  </svg>
+  <div class="loader__row"><span>STRATA</span><span class="loader__count">000</span></div>
+  <div class="loader__row loader__row--small"><span>Plotting sheet set</span><span>A-000 → A-900</span></div>
+</div>
+
+<!-- CAD cursor -->
+<div class="cad" aria-hidden="true">
+  <div class="cad__h"></div><div class="cad__v"></div>
+  <div class="cad__box"></div>
+  <div class="cad__label"><span class="cad__xy">X 0000 · Y 0000</span><span class="cad__hint"></span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- nav -->
+<header class="nav">
+  <a href="#top" class="logo" data-cursor="Top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M2 16h20M2 11h20M2 6h20"/><rect x="2" y="5" width="6" height="17"/></svg>
+    <span>STRATA</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#work">Work</a><a href="#lab">Lab</a><a href="#process">Process</a><a href="#plan">Plan</a><a href="#studio">Studio</a>
+  </nav>
+  <div class="nav__clocks">
+    <span><i>MUM</i> <b data-clock="Asia/Kolkata">--:--</b></span>
+    <span><i>LIS</i> <b data-clock="Europe/Lisbon">--:--</b></span>
+  </div>
+  <a href="#contact" class="nav__cta" data-magnetic>Start a project</a>
+  <button class="nav__menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" aria-hidden="true">
+  <a href="#work"><small>A-200</small>Work</a>
+  <a href="#lab"><small>A-300</small>Massing Lab</a>
+  <a href="#process"><small>A-400</small>Process</a>
+  <a href="#plan"><small>A-500</small>Plan</a>
+  <a href="#studio"><small>A-700</small>Studio</a>
+  <a href="#contact"><small>A-800</small>Contact</a>
+</div>
+
+<!-- sheet index -->
+<aside class="sheets" aria-label="Sheet index">
+  <a href="#top" data-sheet="top">A-000</a>
+  <a href="#manifesto" data-sheet="manifesto">A-100</a>
+  <a href="#work" data-sheet="work">A-200</a>
+  <a href="#lab" data-sheet="lab">A-300</a>
+  <a href="#process" data-sheet="process">A-400</a>
+  <a href="#plan" data-sheet="plan">A-500</a>
+  <a href="#materials" data-sheet="materials">A-600</a>
+  <a href="#studio" data-sheet="studio">A-700</a>
+  <a href="#contact" data-sheet="contact">A-800</a>
+</aside>
+
+<main>
+
+<!-- A-000 HERO -->
+<section class="hero" id="top" data-section="top">
+  <canvas class="hero__canvas" data-cursor="Drag to orbit"></canvas>
+
+  <div class="hero__corner hero__corner--tl">
+    <span>A-000</span><span>Cover sheet</span><span>Site model 1:2000</span>
+  </div>
+
+  <div class="hero__content">
+    <p class="eyebrow reveal">Architecture &amp; Landscape — Mumbai / Lisbon</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Buildings that</span></span>
+      <span class="line"><span><em>hold light,</em></span></span>
+      <span class="line"><span>weather <b>&amp;</b> time.</span></span>
+    </h1>
+    <p class="hero__lede reveal">We design civic, cultural and residential places, from a 260&nbsp;m² pavilion to a 48,000&nbsp;m² tower. Every project starts on the ground, not on the screen.</p>
+    <div class="hero__actions reveal">
+      <a href="#work" class="btn btn--dark" data-magnetic>See the work <span>↘</span></a>
+      <a href="#lab" class="btn btn--line" data-magnetic>Shape a tower</a>
+    </div>
+  </div>
+
+  <div class="sunpanel reveal">
+    <div class="sunpanel__head">
+      <span>Sun study</span>
+      <b class="sunpanel__time">15:30</b>
+    </div>
+    <input type="range" class="range" id="heroSun" min="6" max="19" step="0.05" value="15.5" aria-label="Time of day">
+    <div class="sunpanel__scale"><span>06</span><span>09</span><span>12</span><span>15</span><span>19</span></div>
+    <div class="sunpanel__data"><span>Azimuth <b class="sun-az">—</b></span><span>Altitude <b class="sun-alt">—</b></span></div>
+  </div>
+
+  <div class="hero__meta">
+    <div class="north" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 5 L26 26 L20 22 L14 26 Z"/></svg>
+      <span>N</span>
+    </div>
+    <div class="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i><span>0</span><span>50</span><span>100 m</span></div>
+    <p class="hero__hint">Drag the model · Scroll to twist</p>
+  </div>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Civic</span><i>◆</i><span>Cultural</span><i>◆</i><span>Residential</span><i>◆</i><span>Landscape</span><i>◆</i><span>Interiors</span><i>◆</i><span>Masterplanning</span><i>◆</i>
+    <span>Civic</span><i>◆</i><span>Cultural</span><i>◆</i><span>Residential</span><i>◆</i><span>Landscape</span><i>◆</i><span>Interiors</span><i>◆</i><span>Masterplanning</span><i>◆</i>
+  </div>
+</div>
+
+<!-- A-100 MANIFESTO -->
+<section class="section manifesto" id="manifesto" data-section="manifesto">
+  <header class="sheet-head reveal"><span>A-100</span><span>Position</span><span>Not to scale</span></header>
+  <p class="manifesto__text" data-words>We start with the ground, not the object. Every project begins on site, reading slope, shade, wind and the habits of the people already there. The building comes last, and should feel as if it was always meant to stand where it does.</p>
+  <div class="manifesto__foot reveal">
+    <span>— The studio, 2026</span>
+    <a href="#process" class="link-arrow">How we work <span>→</span></a>
+  </div>
+</section>
+
+<!-- A-200 WORK -->
+<section class="section work" id="work" data-section="work">
+  <header class="sheet-head reveal"><span>A-200</span><span>Selected works</span><span>Scale 1:500</span></header>
+  <div class="work__top">
+    <h2 class="h2 reveal">Six buildings,<br><em>six grounds.</em></h2>
+    <div class="filters reveal" role="tablist" aria-label="Filter projects">
+      <button class="chip is-on" data-filter="all">All <sup>06</sup></button>
+      <button class="chip" data-filter="Completed">Completed</button>
+      <button class="chip" data-filter="Ongoing">Ongoing</button>
+      <button class="chip" data-filter="Temporary">Temporary</button>
+    </div>
+  </div>
+  <div class="work__legend"><span>No.</span><span>Project</span><span>Location</span><span>Type</span><span>Year</span><span>Status</span></div>
+  <ol class="work__list"></ol>
+  <p class="work__note reveal">Hover a row to see its model. Click to open the drawing set.</p>
+</section>
+
+<!-- floating preview for the list -->
+<div class="peek" aria-hidden="true">
+  <canvas class="peek__canvas"></canvas>
+  <div class="peek__label"><span class="peek__no">01</span><span class="peek__name">Meridian Tower</span></div>
+</div>
+
+<!-- A-300 LAB -->
+<section class="section lab" id="lab" data-section="lab">
+  <header class="sheet-head sheet-head--light reveal"><span>A-300</span><span>Massing Lab</span><span>Live model</span></header>
+  <div class="lab__intro">
+    <h2 class="h2 reveal">Shape a tower.<br><em>Watch the street.</em></h2>
+    <p class="reveal">Every slider is a design decision. Twist it and the shadow on the pavement moves; taper it and the sky opens up. The numbers update as you go, including a rough embodied-carbon estimate.</p>
+  </div>
+  <div class="lab__grid">
+    <div class="lab__stage">
+      <canvas class="lab__canvas" data-cursor="Drag to orbit"></canvas>
+      <div class="lab__stats">
+        <div><span>Height</span><b data-stat="height">0</b><i>m</i></div>
+        <div><span>Floor area</span><b data-stat="gfa">0</b><i>m²</i></div>
+        <div><span>Typical plate</span><b data-stat="plate">0</b><i>m²</i></div>
+        <div><span>Embodied carbon</span><b data-stat="carbon">0</b><i>tCO₂e</i></div>
+      </div>
+      <div class="lab__views">
+        <button class="view is-on" data-lab-view="axo">Axo</button>
+        <button class="view" data-lab-view="plan">Plan</button>
+        <button class="view" data-lab-view="elev">Elevation</button>
+      </div>
+    </div>
+    <form class="lab__controls" onsubmit="return false">
+      <fieldset>
+        <legend>Footprint</legend>
+        <div class="seg" data-control="shape">
+          <button type="button" data-v="square" class="is-on" aria-label="Square"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/></svg></button>
+          <button type="button" data-v="triangle" aria-label="Triangle"><svg viewBox="0 0 20 20"><path d="M10 3 L17 16 H3 Z"/></svg></button>
+          <button type="button" data-v="hex" aria-label="Hexagon"><svg viewBox="0 0 20 20"><path d="M10 2.5 L16.5 6.25 V13.75 L10 17.5 L3.5 13.75 V6.25 Z"/></svg></button>
+          <button type="button" data-v="round" aria-label="Round"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg></button>
+        </div>
+      </fieldset>
+      <label class="ctl"><span>Floors</span><output data-out="floors">28</output>
+        <input type="range" class="range" name="floors" min="3" max="64" step="1" value="28"></label>
+      <label class="ctl"><span>Plate size</span><output data-out="size">12 m</output>
+        <input type="range" class="range" name="size" min="6" max="20" step="0.5" value="12"></label>
+      <label class="ctl"><span>Twist</span><output data-out="twist">45°</output>
+        <input type="range" class="range" name="twist" min="0" max="180" step="1" value="45"></label>
+      <label class="ctl"><span>Taper</span><output data-out="taper">0.80</output>
+        <input type="range" class="range" name="taper" min="0.4" max="1.4" step="0.01" value="0.8"></label>
+      <label class="ctl"><span>Shift</span><output data-out="shift">0 m</output>
+        <input type="range" class="range" name="shift" min="0" max="5" step="0.1" value="0"></label>
+      <label class="ctl ctl--check"><input type="checkbox" name="curve"><span class="tick"></span><span>Curved profile</span></label>
+      <fieldset>
+        <legend>Finish</legend>
+        <div class="seg seg--swatch" data-control="mat">
+          <button type="button" data-v="glass" class="is-on"><i style="--c:#5c6c76"></i>Glass</button>
+          <button type="button" data-v="concrete"><i style="--c:#c8c3ba"></i>Concrete</button>
+          <button type="button" data-v="timber"><i style="--c:#b08056"></i>Timber</button>
+          <button type="button" data-v="terracotta"><i style="--c:#be6240"></i>Terracotta</button>
+        </div>
+      </fieldset>
+      <label class="ctl"><span>Sun</span><output data-out="sun">15:30</output>
+        <input type="range" class="range" name="sun" min="6" max="19" step="0.05" value="15.5"></label>
+      <div class="lab__buttons">
+        <button type="button" class="btn btn--clay" data-lab="random">Surprise me</button>
+        <button type="button" class="btn btn--line-light" data-lab="reset">Reset</button>
+        <button type="button" class="btn btn--line-light" data-lab="save">Save PNG ↓</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- A-400 PROCESS -->
+<section class="process" id="process" data-section="process">
+  <div class="process__sticky">
+    <div class="section process__inner">
+      <header class="sheet-head reveal"><span>A-400</span><span>Process</span><span>Elevation 1:100</span></header>
+      <div class="process__grid">
+        <div class="process__drawing">
+          <svg viewBox="0 0 640 520" class="drawing" aria-label="A house drawn in five stages">
+            <!-- 5: build (fills, under everything) -->
+            <g class="st st5">
+              <circle cx="96" cy="118" r="34" fill="#e7b48f"/>
+              <path d="M170 440 V300 H430 V440 Z" fill="#c98663"/>
+              <path d="M430 440 V360 H560 V440 Z" fill="#d3ccbf"/>
+              <path d="M156 306 L300 184 L444 306 Z" fill="#3c3631"/>
+              <path d="M360 240 V200 H384 V260 Z" fill="#3c3631"/>
+              <rect x="200" y="330" width="50" height="70" fill="#93a5ad"/>
+              <rect x="350" y="330" width="50" height="70" fill="#93a5ad"/>
+              <rect x="280" y="360" width="40" height="80" fill="#5b4a3d"/>
+              <rect x="460" y="380" width="70" height="36" fill="#93a5ad"/>
+              <circle cx="96" cy="350" r="40" fill="#8f9a73"/>
+              <circle cx="590" cy="372" r="30" fill="#7f8c68"/>
+              <path d="M30 440 H610 V470 H30 Z" fill="#d9d2c4"/>
+              <g fill="#161513"><circle cx="246" cy="417" r="4.5"/><path d="M241 424 h10 l2 16 h-14 z"/><circle cx="476" cy="418" r="4"/><path d="M472 424 h8 l2 16 h-12 z"/></g>
+            </g>
+            <!-- 1: site -->
+            <g class="st st1">
+              <path pathLength="1" d="M0 488 C120 470 220 500 340 476 S540 452 640 466"/>
+              <path pathLength="1" d="M0 508 C140 494 260 518 380 500 S560 482 640 494"/>
+              <path pathLength="1" d="M0 456 C110 444 210 462 330 448 S530 428 640 440"/>
+              <path pathLength="1" d="M0 404 C100 394 180 412 300 398 S520 372 640 384" class="faint"/>
+              <path pathLength="1" d="M0 352 C130 340 230 362 350 346 S540 320 640 332" class="faint"/>
+              <path pathLength="1" class="clay" d="M44 150 L600 132 L620 478 L36 486 Z"/>
+              <circle pathLength="1" cx="584" cy="70" r="20"/>
+              <path pathLength="1" d="M584 52 L591 78 L584 73 L577 78 Z"/>
+            </g>
+            <!-- 2: sketch -->
+            <g class="st st2">
+              <path pathLength="1" class="pencil" d="M168 442 L172 298 L298 188 L432 302 L428 441"/>
+              <path pathLength="1" class="pencil" d="M176 300 L301 193 L426 298"/>
+              <path pathLength="1" class="pencil" d="M158 441 C260 444 360 437 446 443"/>
+              <path pathLength="1" class="pencil" d="M430 362 C470 358 510 361 550 357 L553 442"/>
+              <path pathLength="1" class="pencil" d="M96 440 L98 386 M70 362 C58 320 112 300 126 336 C140 372 100 392 80 376 C66 364 84 338 102 342"/>
+              <path pathLength="1" class="pencil" d="M204 334 h44 v62 h-44 z M352 332 h46 v64"/>
+            </g>
+            <!-- 3: model -->
+            <g class="st st3">
+              <path pathLength="1" d="M30 440 H610"/>
+              <path pathLength="1" d="M170 440 V300 H430 V440"/>
+              <path pathLength="1" d="M156 306 L300 184 L444 306"/>
+              <path pathLength="1" d="M430 440 V360 H560 V440"/>
+              <path pathLength="1" d="M360 240 V200 H384 V260"/>
+            </g>
+            <!-- 4: detail -->
+            <g class="st st4">
+              <rect pathLength="1" x="200" y="330" width="50" height="70"/>
+              <rect pathLength="1" x="350" y="330" width="50" height="70"/>
+              <rect pathLength="1" x="280" y="360" width="40" height="80"/>
+              <rect pathLength="1" x="460" y="380" width="70" height="36"/>
+              <path pathLength="1" class="thin" d="M225 330 V400 M375 330 V400 M200 365 H250 M350 365 H400 M495 380 V416"/>
+              <path pathLength="1" class="thin" d="M190 289 L214 268 M214 289 L246 262 M246 289 L278 262 M330 262 L362 289 M362 262 L394 289 M392 262 L416 283"/>
+              <path pathLength="1" class="dim" d="M170 478 H430 M170 470 V486 M430 470 V486"/>
+              <path pathLength="1" class="dim" d="M600 440 V184 M592 440 H608 M592 184 H608"/>
+            </g>
+            <g class="st st4 labels">
+              <text x="300" y="500">8 700</text>
+              <text x="616" y="316" transform="rotate(-90 616 316)">7 200</text>
+              <text x="36" y="432">±0.00</text>
+            </g>
+          </svg>
+        </div>
+        <ol class="process__steps">
+          <li data-step="0"><span>01</span><div><h3>Site</h3><p>We read the ground first: contours, wind, the path of the sun, and the trees worth keeping.</p></div></li>
+          <li data-step="1"><span>02</span><div><h3>Sketch</h3><p>Loose lines, lots of them. We draw by hand until the idea is simple enough to say in one sentence.</p></div></li>
+          <li data-step="2"><span>03</span><div><h3>Model</h3><p>Volumes in card and clay. We test light, scale and shadow before any plan is fixed.</p></div></li>
+          <li data-step="3"><span>04</span><div><h3>Detail</h3><p>Every sill, joint and drip edge is drawn at 1:5. That is where buildings age well, or badly.</p></div></li>
+          <li data-step="4"><span>05</span><div><h3>Build</h3><p>We stay on site through construction and adjust alongside the people who actually make it.</p></div></li>
+        </ol>
+      </div>
+      <div class="process__bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- A-500 PLAN -->
+<section class="section plan" id="plan" data-section="plan">
+  <header class="sheet-head reveal"><span>A-500</span><span>Kiln House — Ground floor</span><span>Plan 1:200</span></header>
+  <div class="plan__top">
+    <h2 class="h2 reveal">Walk through<br><em>the plan.</em></h2>
+    <div class="toggles reveal">
+      <label class="toggle"><input type="checkbox" data-layer="furniture" checked><span></span>Furniture</label>
+      <label class="toggle"><input type="checkbox" data-layer="daylight"><span></span>Afternoon light</label>
+      <label class="toggle"><input type="checkbox" data-layer="dims"><span></span>Dimensions</label>
+    </div>
+  </div>
+  <div class="plan__grid">
+    <div class="plan__drawing reveal">
+      <svg viewBox="0 0 800 540" class="floorplan" aria-label="Interactive floor plan of Kiln House">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#161513" stroke-width="1" opacity=".35"/></pattern>
+          <linearGradient id="sunbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f1b97a" stop-opacity=".75"/><stop offset="1" stop-color="#f1b97a" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sunbeamX" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f1b97a" stop-opacity=".75"/><stop offset="1" stop-color="#f1b97a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <!-- rooms -->
+        <g class="rooms">
+          <rect class="room" data-room="living" x="40" y="40" width="300" height="220"/>
+          <rect class="room" data-room="kitchen" x="340" y="40" width="200" height="220"/>
+          <rect class="room" data-room="master" x="540" y="40" width="220" height="220"/>
+          <rect class="room room--open" data-room="court" x="40" y="260" width="300" height="220"/>
+          <rect class="room" data-room="study" x="340" y="260" width="140" height="220"/>
+          <rect class="room" data-room="bath" x="480" y="260" width="100" height="120"/>
+          <rect class="room" data-room="utility" x="480" y="380" width="100" height="100"/>
+          <rect class="room" data-room="guest" x="580" y="260" width="180" height="220"/>
+        </g>
+        <!-- pool -->
+        <rect x="80" y="330" width="160" height="60" class="pool"/>
+        <!-- daylight -->
+        <g class="layer layer--daylight">
+          <path d="M70 260 L250 260 L310 140 L130 140 Z" fill="url(#sunbeam)"/>
+          <path d="M380 480 L460 480 L490 370 L410 370 Z" fill="url(#sunbeam)"/>
+          <path d="M760 300 L760 440 L640 474 L640 334 Z" fill="url(#sunbeamX)"/>
+        </g>
+        <!-- walls -->
+        <g class="walls">
+          <path d="M40 260 V40 H760 V480 H340"/>
+          <path class="inner" d="M40 260 H70 M250 260 H340 M340 40 V120 M340 180 V480 M540 40 V200 M540 240 V260 M340 260 H360 M420 260 H480 M480 260 V300 M480 340 V480 M480 380 H580 M580 260 V300 M580 340 V420 M580 460 V480 M560 260 H680 M720 260 H760 M480 260 H520"/>
+          <path class="low" d="M40 260 V480 H340"/>
+        </g>
+        <!-- windows -->
+        <g class="windows">
+          <path class="gap" d="M80 40 H300 M600 40 H720 M760 300 V440 M380 480 H460"/>
+          <path class="glass" d="M80 37 H300 M80 43 H300 M600 37 H720 M600 43 H720 M757 300 V440 M763 300 V440 M380 477 H460 M380 483 H460 M70 257 H250 M70 263 H250"/>
+        </g>
+        <!-- doors -->
+        <g class="doors">
+          <path d="M340 120 A60 60 0 0 1 400 180 M340 180 H400"/>
+          <path d="M540 200 A40 40 0 0 1 580 240 M540 240 H580"/>
+          <path d="M480 300 A40 40 0 0 1 520 340"/>
+          <path d="M580 300 A40 40 0 0 0 620 340"/>
+          <path d="M680 260 A40 40 0 0 0 720 300"/>
+        </g>
+        <!-- furniture -->
+        <g class="layer layer--furniture">
+          <rect x="80" y="90" width="150" height="46" rx="6"/>
+          <rect x="80" y="90" width="46" height="120" rx="6"/>
+          <rect x="150" y="160" width="70" height="44" rx="4"/>
+          <circle cx="440" cy="150" r="40"/>
+          <circle cx="440" cy="98" r="9"/><circle cx="440" cy="202" r="9"/><circle cx="388" cy="150" r="9"/><circle cx="492" cy="150" r="9"/>
+          <path d="M350 50 H530 V76 H350 Z"/>
+          <rect x="600" y="90" width="120" height="140" rx="4"/>
+          <path d="M600 112 H720"/>
+          <rect x="370" y="290" width="90" height="40" rx="3"/>
+          <rect x="370" y="400" width="24" height="70"/>
+          <rect x="490" y="270" width="80" height="36" rx="14"/>
+          <rect x="620" y="320" width="110" height="130" rx="4"/>
+          <path d="M620 342 H730"/>
+          <circle cx="110" cy="440" r="18"/><circle cx="290" cy="300" r="22"/>
+        </g>
+        <!-- dimensions -->
+        <g class="layer layer--dims">
+          <path d="M40 18 H760 M40 12 V24 M760 12 V24 M340 12 V24 M540 12 V24"/>
+          <path d="M782 40 V480 M776 40 H788 M776 480 H788 M776 260 H788"/>
+          <text x="190" y="12">10 000</text><text x="440" y="12">6 670</text><text x="650" y="12">7 330</text>
+          <text x="796" y="150" transform="rotate(90 796 150)">7 330</text><text x="796" y="370" transform="rotate(90 796 370)">7 330</text>
+        </g>
+        <!-- labels -->
+        <g class="labels">
+          <text x="190" y="235">LIVING</text>
+          <text x="440" y="235">KITCHEN · DINING</text>
+          <text x="650" y="250">BEDROOM 1</text>
+          <text x="190" y="465">COURTYARD</text>
+          <text x="410" y="372">STUDY</text>
+          <text x="530" y="365">BATH</text>
+          <text x="530" y="460">UTILITY</text>
+          <text x="670" y="470">BEDROOM 2</text>
+        </g>
+        <g class="plan-north" transform="translate(60 512)"><circle r="12"/><path d="M0 -9 L4 5 L0 2 L-4 5 Z"/></g>
+      </svg>
+    </div>
+    <aside class="roomcard">
+      <span class="roomcard__tag">Room</span>
+      <h3 class="roomcard__name">Hover a room</h3>
+      <dl class="roomcard__data">
+        <div><dt>Area</dt><dd data-r="area">—</dd></div>
+        <div><dt>Daylight</dt><dd data-r="light">—</dd></div>
+        <div><dt>Floor</dt><dd data-r="floor">—</dd></div>
+      </dl>
+      <p class="roomcard__note" data-r="note">Each room in Kiln House faces the courtyard. Hover or tap the plan to read it.</p>
+      <div class="roomcard__meter"><i></i></div>
+    </aside>
+  </div>
+</section>
+
+<!-- A-600 MATERIALS -->
+<section class="section materials" id="materials" data-section="materials">
+  <header class="sheet-head reveal"><span>A-600</span><span>Material palette</span><span>Samples 1:1</span></header>
+  <div class="materials__top">
+    <h2 class="h2 reveal">Four materials,<br><em>used honestly.</em></h2>
+    <p class="reveal">We try to keep every building to a palette you could hold in two hands, and source it within 200&nbsp;km when we can. Move over a sample to catch the light on it.</p>
+  </div>
+  <div class="swatches">
+    <article class="swatch reveal" data-tilt>
+      <div class="swatch__face tex-concrete"><i class="glare"></i></div>
+      <div class="swatch__meta"><span>M-01</span><h3>Board-marked concrete</h3><p>Cast against rough-sawn planks so the timber grain stays in the wall.</p></div>
+    </article>
+    <article class="swatch reveal" data-tilt>
+      <div class="swatch__face tex-timber"><i class="glare"></i></div>
+      <div class="swatch__meta"><span>M-02</span><h3>Charred cedar</h3><p>Surface-burnt cladding that needs no paint and weathers to silver.</p></div>
+    </article>
+    <article class="swatch reveal" data-tilt>
+      <div class="swatch__face tex-terracotta"><i class="glare"></i></div>
+      <div class="swatch__meta"><span>M-03</span><h3>Hand-pressed terracotta</h3><p>Local clay tiles in stack bond, laid with open joints to breathe in humid air.</p></div>
+    </article>
+    <article class="swatch reveal" data-tilt>
+      <div class="swatch__face tex-glass"><i class="glare"></i></div>
+      <div class="swatch__meta"><span>M-04</span><h3>Fluted glass</h3><p>Lets the light through and keeps faces private. Ribs at 12&nbsp;mm.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- A-700 STUDIO -->
+<section class="section studio" id="studio" data-section="studio">
+  <header class="sheet-head reveal"><span>A-700</span><span>Studio</span><span>As built</span></header>
+  <div class="stats">
+    <div class="stat reveal"><b data-count="14">0</b><span>Years practising</span></div>
+    <div class="stat reveal"><b data-count="38">0</b><span>Buildings completed</span></div>
+    <div class="stat reveal"><b data-count="11">0</b><span>Cities</span></div>
+    <div class="stat reveal"><b data-count="62">0</b><span>Architects, landscape designers &amp; makers</span></div>
+  </div>
+  <div class="studio__grid">
+    <h2 class="h2 reveal">Four rules<br><em>we keep.</em></h2>
+    <div class="rules">
+      <details class="rule reveal" open>
+        <summary><span>01</span>Ground first<i></i></summary>
+        <p>We visit before we draw, at different hours, in different weather. The site tells us where the building wants to be.</p>
+      </details>
+      <details class="rule reveal">
+        <summary><span>02</span>Fewer materials<i></i></summary>
+        <p>A short palette is easier to build well, easier to repair, and it ages as one thing instead of many.</p>
+      </details>
+      <details class="rule reveal">
+        <summary><span>03</span>Passive before active<i></i></summary>
+        <p>Orientation, shade, mass and cross-breeze come first. Machines only do what the building itself can't.</p>
+      </details>
+      <details class="rule reveal">
+        <summary><span>04</span>Build for repair<i></i></summary>
+        <p>Every part should be reachable, replaceable and documented, so the building can outlive its first owners.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- A-800 CONTACT -->
+<section class="contact" id="contact" data-section="contact">
+  <div class="section">
+    <header class="sheet-head sheet-head--light reveal"><span>A-800</span><span>Contact</span><span>Site visit</span></header>
+    <h2 class="contact__title">
+      <span class="line"><span>Have a site?</span></span>
+      <span class="line"><span><em>Let’s walk it.</em></span></span>
+    </h2>
+    <div class="contact__grid">
+      <a class="orb" href="mailto:hello@strata.example?subject=A%20new%20site" data-magnetic data-cursor="Write to us">
+        <span>Start a<br>project</span>
+      </a>
+      <div class="contact__cols">
+        <div><span class="label">Mumbai</span><p>Ballard Estate studio<br>Mon – Sat, 10:00 – 18:30</p></div>
+        <div><span class="label">Lisbon</span><p>Marvila workshop<br>Mon – Fri, 09:30 – 18:00</p></div>
+        <div><span class="label">Write</span><p><a href="mailto:hello@strata.example">hello@strata.example</a></p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="titleblock">
+    <div><span>Project</span><b>STRATA — studio website</b></div>
+    <div><span>Drawn by</span><b>Yashraj Chavan</b></div>
+    <div><span>Scale</span><b>1 : 1</b></div>
+    <div><span>Date</span><b>22.12.2026</b></div>
+    <div><span>Sheet</span><b>A-900</b></div>
+    <div class="titleblock__note"><span>Note</span><b>Concept project. STRATA, its projects and figures are fictional; set in Poppins.</b></div>
+  </footer>
+</section>
+
+</main>
+
+<!-- project drawing set (modal) -->
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet__stage">
+    <canvas class="sheet__canvas" data-cursor="Drag to orbit"></canvas>
+    <div class="sheet__views">
+      <button class="view is-on" data-view="axo">Axonometric</button>
+      <button class="view" data-view="plan">Plan</button>
+      <button class="view" data-view="elev">Elevation</button>
+    </div>
+    <div class="sheet__sun">
+      <span>Sun</span>
+      <input type="range" class="range" id="sheetSun" min="6" max="19" step="0.05" value="15.5" aria-label="Time of day">
+      <b class="sheet__time">15:30</b>
+    </div>
+  </div>
+  <div class="sheet__panel">
+    <div class="sheet__bar">
+      <span class="sheet__no">A-201</span>
+      <button class="sheet__close" aria-label="Close project" data-cursor="Close">Close ✕</button>
+    </div>
+    <h2 class="sheet__title" id="sheetTitle">Project</h2>
+    <p class="sheet__lede"></p>
+    <dl class="sheet__data"></dl>
+    <p class="sheet__text"></p>
+    <div class="sheet__nav">
+      <button class="btn btn--line" data-step="-1">← Previous</button>
+      <button class="btn btn--dark" data-step="1">Next project →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/models.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
