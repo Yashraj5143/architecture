@@ -56,7 +56,7 @@
       if (dot(nn, sub(fc, c)) < 0) nn = [-nn[0], -nn[1], -nn[2]];
       face.n = nn; face.c = fc;
     }
-    return { v, f, shadow: o.shadow !== false && !o.ground, ground: !!o.ground };
+    return { v, f, c, shadow: o.shadow !== false && !o.ground, ground: !!o.ground };
   }
 
   function prism(poly, y0, y1, m, o = {}) {
@@ -275,7 +275,8 @@
 
     _drawFaces(list) {
       const ctx = this.ctx;
-      list.sort((a, b) => b.d - a.d);
+      // whole objects back-to-front; faces of one convex object never overlap each other
+      list.sort((a, b) => b.pd - a.pd || b.d - a.d);
       for (const it of list) {
         const p = it.p;
         ctx.beginPath();
@@ -292,6 +293,7 @@
       const P = this._p, list = [];
       for (const pt of parts) {
         const sv = pt.v.map((v) => this.proj(v));
+        const px = P[0] - pt.c[0], py = P[1] - pt.c[1], pz = P[2] - pt.c[2], pd = px * px + py * py + pz * pz;
         for (const f of pt.f) {
           const vx = P[0] - f.c[0], vy = P[1] - f.c[1], vz = P[2] - f.c[2];
           if (f.n[0] * vx + f.n[1] * vy + f.n[2] * vz <= 0) continue;
@@ -299,7 +301,7 @@
           let ok = true;
           for (const j of f.i) { const q = sv[j]; if (!q) { ok = false; break; } pts.push(q); }
           if (!ok) continue;
-          list.push({ d: vx * vx + vy * vy + vz * vz, p: pts, c: this._shade(f.m, f.n, S) });
+          list.push({ pd, d: vx * vx + vy * vy + vz * vz, p: pts, c: this._shade(f.m, f.n, S) });
         }
       }
       return list;
