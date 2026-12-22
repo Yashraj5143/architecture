@@ -219,8 +219,9 @@ body.has-cad .cad.is-on { opacity: 1; }
 .hero__content { position: absolute; left: var(--pad); bottom: clamp(96px, 13vh, 150px); max-width: min(760px, 56vw); pointer-events: none; }
 .hero__content a { pointer-events: auto; }
 .hero__title { font-size: clamp(48px, 6.4vw, 112px); line-height: .96; font-weight: 200; letter-spacing: -.045em; margin: 0 0 28px; }
-.hero__title .line { display: block; overflow: hidden; padding-bottom: .06em; white-space: nowrap; }
-.hero__title .line > span { display: inline-block; transform: translateY(110%); transition: transform 1.3s var(--ease); }
+/* room below for descenders (g, comma) and right for italic overhang; negative margin keeps line spacing */
+.hero__title .line { display: block; overflow: hidden; padding: 0 .12em .24em 0; margin-bottom: -.18em; white-space: nowrap; }
+.hero__title .line > span { display: inline-block; transform: translateY(135%); transition: transform 1.3s var(--ease); }
 .hero__title .line:nth-child(2) > span { transition-delay: .09s; }
 .hero__title .line:nth-child(3) > span { transition-delay: .18s; }
 body.is-ready .hero__title .line > span { transform: none; }
@@ -525,8 +526,8 @@ body.is-ready .hero__title .line > span { transform: none; }
 .contact { background: var(--night); color: var(--paper); }
 .contact .section { padding-bottom: 80px; }
 .contact__title { font-size: clamp(56px, 11vw, 200px); font-weight: 200; line-height: .94; letter-spacing: -.055em; margin: 0 0 64px; }
-.contact__title .line { display: block; overflow: hidden; padding-bottom: .05em; }
-.contact__title .line > span { display: inline-block; transform: translateY(105%); transition: transform 1.2s var(--ease); }
+.contact__title .line { display: block; overflow: hidden; padding: 0 .12em .24em 0; margin-bottom: -.19em; }
+.contact__title .line > span { display: inline-block; transform: translateY(135%); transition: transform 1.2s var(--ease); }
 .contact__title .line:nth-child(2) > span { transition-delay: .1s; }
 .contact__title.is-in .line > span { transform: none; }
 .contact__title em { color: var(--clay-2); }
